@@ -44,6 +44,16 @@ pnpm-debug.log*
 *.osm.pbf
 *.pbf
 
+# Local geospatial data tiers (immutable raw archives & generated outputs)
+data/raw/**
+!data/raw/**/
+!data/raw/**/.gitkeep
+data/interim/**
+!data/interim/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+data/metadata/*.json
+
 # Logs & temporary files
 logs/
 *.log

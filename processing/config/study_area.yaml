@@ -1,0 +1,31 @@
+# Default study-area and acquisition configuration for GeoMobility Intelligence.
+# Territorial scope: Paris and Petite Couronne (Île-de-France, France).
+
+study_area:
+  name: "Paris and Petite Couronne"
+  code: "IDF_PETITE_COURONNE"
+  region: "Île-de-France"
+  country: "France"
+  departments:
+    - "75"  # Paris
+    - "92"  # Hauts-de-Seine
+    - "93"  # Seine-Saint-Denis
+    - "94"  # Val-de-Marne
+  # Reference geographic vintage for INSEE 2023 infracommunal data alignment
+  reference_geographic_vintage: "2025-01-01"
+  # Metric CRS for French spatial analytics (RGF93 / Lambert-93)
+  analysis_crs: "EPSG:2154"
+  # Geographic CRS for interoperability and web mapping
+  storage_crs: "EPSG:4326"
+  # Relative path to the authoritative study-area boundary geometry once acquired (IGN)
+  boundary_file: null
+  # Never silently substitute a bounding box for an authoritative territorial boundary
+  allow_bbox_fallback: false
+
+http:
+  timeout_seconds: 60.0
+  connect_timeout_seconds: 15.0
+  max_retries: 3
+  backoff_factor_seconds: 1.5
+  chunk_size_bytes: 65536
+  user_agent: "GeoMobilityIntelligence/0.1.0 (+https://github.com/ABBESSamer/geomobility-intelligence)"
