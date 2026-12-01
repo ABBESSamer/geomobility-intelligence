@@ -162,6 +162,31 @@ class AcquisitionConfig(BaseModel):
             )
         return normalized
 
+    def resolve_boundary_file(self, *, must_exist: bool = True) -> Path:
+        """Resolve the authoritative study-area boundary path without bbox fallback.
+
+        Raises ``ConfigurationError`` when ``boundary_file`` is unset or absent
+        on disk so downstream acquisitions (e.g., OSM) never fall back silently
+        to a bounding box.
+        """
+        if self.study_area.boundary_file is None:
+            raise ConfigurationError(
+                "Authoritative study_area.boundary_file is not configured "
+                "(allow_bbox_fallback is disabled)."
+            )
+        candidate = self.study_area.boundary_file
+        resolved = (
+            candidate
+            if candidate.is_absolute()
+            else (self.project_root / candidate)
+        ).resolve()
+        if must_exist and not resolved.is_file():
+            raise ConfigurationError(
+                f"Authoritative study-area boundary file not found: '{resolved}'. "
+                "Acquire IGN boundaries first (bounding-box fallback is disabled)."
+            )
+        return resolved
+
 
 def load_acquisition_config(
     config_path: Path | None = None,

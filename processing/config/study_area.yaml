@@ -17,8 +17,8 @@ study_area:
   analysis_crs: "EPSG:2154"
   # Geographic CRS for interoperability and web mapping
   storage_crs: "EPSG:4326"
-  # Relative path to the authoritative study-area boundary geometry once acquired (IGN)
-  boundary_file: null
+  # Relative path to the authoritative study-area boundary geometry (IGN Admin Express COG 2026)
+  boundary_file: "data/interim/ign/petite_couronne_boundary_cog2026.gpkg"
   # Never silently substitute a bounding box for an authoritative territorial boundary
   allow_bbox_fallback: false
   # Approximate WGS84 envelope for Paris & Petite Couronne used strictly for
