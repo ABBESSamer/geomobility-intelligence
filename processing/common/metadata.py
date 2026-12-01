@@ -97,6 +97,8 @@ class DatasetMetadata(BaseModel):
     source_key: Literal["gtfs", "osm", "insee", "ign", "other"]
     source_organization: str = Field(..., min_length=1)
     official_source_url: str = Field(..., min_length=1)
+    download_url: str | None = None
+    final_url: str | None = None
 
     downloaded_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     publication_date: date | None = None
@@ -107,6 +109,7 @@ class DatasetMetadata(BaseModel):
     file_name: str = Field(..., min_length=1)
     file_path: str = Field(..., min_length=1)
     file_format: str = Field(..., min_length=1)
+    content_type: str | None = None
     file_size_bytes: int = Field(..., ge=0)
     checksum_algorithm: Literal["sha256", "sha512", "md5"] = "sha256"
     checksum: str = Field(..., min_length=32)
@@ -118,13 +121,15 @@ class DatasetMetadata(BaseModel):
     validation_status: ValidationStatus = ValidationStatus.PENDING
     processing_history: list[ProcessingEvent] = Field(default_factory=list)
 
-    @field_validator("official_source_url")
+    @field_validator("official_source_url", "download_url", "final_url")
     @classmethod
-    def validate_source_url(cls, value: str) -> str:
+    def validate_source_url(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
         trimmed = value.strip()
         if not (trimmed.startswith("https://") or trimmed.startswith("http://")):
             raise ValueError(
-                "official_source_url must start with 'https://' or 'http://'."
+                "URL fields must start with 'https://' or 'http://'."
             )
         return trimmed
 

@@ -52,7 +52,8 @@ data/interim/**
 !data/interim/.gitkeep
 data/processed/**
 !data/processed/.gitkeep
-data/metadata/*.json
+data/metadata/**
+!data/metadata/.gitkeep
 
 # Logs & temporary files
 logs/

@@ -21,10 +21,11 @@ processing/
 │   └── http.py              # Atomic streaming HTTP downloader with retry/backoff
 ├── validation/
 │   ├── models.py            # ValidationSeverity, ValidationIssue, ValidationReport
-│   └── files.py             # Reusable file and ZIP archive integrity validators
+│   ├── files.py             # Reusable file and ZIP archive integrity validators
+│   └── gtfs.py              # Streaming structural & semantic GTFS validator
 ├── ingestion/
 │   ├── base.py              # Lightweight BaseSourceIngestor & AcquisitionResult contract
-│   ├── gtfs/                # Phase 1.2 — Île-de-France Mobilités GTFS
+│   ├── gtfs/                # Phase 1.2 — IDFM GTFS (discovery, extractor, report, ingestor, CLI)
 │   ├── osm/                 # Phase 1.3 — OpenStreetMap via OSMnx
 │   ├── insee/               # Phase 1.4 — INSEE 2023 IRIS demographics
 │   └── ign/                 # Phase 1.5 — IGN administrative & IRIS geometries
@@ -56,7 +57,7 @@ Local datasets follow an immutable three-tier storage layout plus provenance man
 ## 5. Phase 1 Delivery Roadmap
 
 - **Phase 1.1 (Completed):** Architecture, study-area config, logging, checksums, atomic HTTP client, governance metadata model, file/ZIP validators, and unit tests.
-- **Phase 1.2 (Next):** Île-de-France Mobilités GTFS acquisition, archive inspection, schema/coordinate/date validation, and data dictionary.
-- **Phase 1.3:** OpenStreetMap street/cycling networks and essential facilities via OSMnx (boundary-clipped, Overpass-polite caching).
+- **Phase 1.2 (Completed):** Official Île-de-France Mobilités static GTFS discovery (`data.gouv.fr` + `transport.data.gouv.fr`), immutable ZIP acquisition, safe extraction into `data/interim/gtfs/`, streaming structural & semantic validation across 12.4M+ `stop_times`, provenance metadata + Markdown validation report generation, and synthetic unit tests.
+- **Phase 1.3 (Next):** OpenStreetMap street/cycling networks and essential facilities via OSMnx (boundary-clipped, Overpass-polite caching).
 - **Phase 1.4:** INSEE 2023 infracommunal (IRIS) population & demographic dataset inspection and acquisition.
 - **Phase 1.5:** IGN administrative & IRIS reference geometries verified against the `2025-01-01` geographic vintage.

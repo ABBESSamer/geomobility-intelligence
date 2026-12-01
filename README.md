@@ -177,18 +177,36 @@ npm run build
 - **Database Port (`5433:5432`):** Local tools (such as pgAdmin, DBeaver, `psql`, or the local FastAPI backend) should connect to `localhost:5433` (database `geomobility`, user `geoapp`). Inside the Docker network, PostgreSQL continues to listen on standard port `5432`. Your native Windows `postgresql-x64-15` service on port `5432` remains untouched.
 - **Git & GitHub:** Initialize the local Git repository and configure your GitHub remote manually when ready. Confirm `.env` is ignored before making your first commit.
 
-## Running Processing Tests
+## Data Acquisition Engine (Phase 1)
+
+### Acquiring Official IDFM Static GTFS (Phase 1.2)
+
+> **Note:** Static GTFS represents the **scheduled (theoretical) public transport offer** across Île-de-France, not real-time vehicle positions or delays. See [`docs/data-sources/idfm-gtfs.md`](docs/data-sources/idfm-gtfs.md) and [`docs/data-dictionary/gtfs.md`](docs/data-dictionary/gtfs.md) for license, attribution, and schema details.
+
+Download, extract, validate, and generate provenance metadata & validation report for the official Île-de-France Mobilités static GTFS feed:
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m processing.ingestion.gtfs
+```
+
+Re-validate an existing immutable archive in `data/raw/gtfs/` without re-downloading:
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m processing.ingestion.gtfs --local-archive data\raw\gtfs\idfm_gtfs_20261201.zip
+```
+
+### Running Processing Tests
 
 Install processing dependencies (if not already installed in `backend/.venv`) and run the unit test suite from the project root:
 
 ```powershell
 .\backend\.venv\Scripts\python.exe -m pip install -r processing\requirements.txt
-.\backend\.venv\Scripts\python.exe -m pytest tests/processing
+.\backend\.venv\Scripts\python.exe -m pytest tests/processing -v
 ```
 
 ## Project Status
 
-**Phase 1.1** — Data Acquisition Engine architecture, configuration, provenance metadata model, validation utilities, and unit test foundation completed. Next: **Phase 1.2 (Île-de-France Mobilités GTFS acquisition)**.
+**Phase 1.2** — Official Île-de-France Mobilités static GTFS acquisition, streaming structural/semantic validation, provenance metadata, Markdown validation reporting, and synthetic unit tests completed. Next: **Phase 1.3 (OpenStreetMap acquisition via OSMnx)**.
 
 ## License
 

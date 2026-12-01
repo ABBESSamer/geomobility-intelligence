@@ -21,6 +21,13 @@ study_area:
   boundary_file: null
   # Never silently substitute a bounding box for an authoritative territorial boundary
   allow_bbox_fallback: false
+  # Approximate WGS84 envelope for Paris & Petite Couronne used strictly for
+  # informational QA statistics (never for clipping or bbox fallback)
+  reference_bounds_wgs84:
+    min_lon: 2.15
+    min_lat: 48.72
+    max_lon: 2.61
+    max_lat: 49.01
 
 http:
   timeout_seconds: 60.0

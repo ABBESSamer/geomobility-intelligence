@@ -20,6 +20,28 @@ _EPSG_PATTERN = re.compile(r"^EPSG:\d+$")
 _VALID_LOG_LEVELS = frozenset({"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"})
 
 
+class ReferenceBoundsWGS84(BaseModel):
+    """Approximate WGS84 envelope used strictly for informational QA statistics.
+
+    Never used for spatial clipping or as a substitute for an authoritative
+    territorial boundary polygon.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    min_lon: float = Field(..., ge=-180.0, le=180.0)
+    min_lat: float = Field(..., ge=-90.0, le=90.0)
+    max_lon: float = Field(..., ge=-180.0, le=180.0)
+    max_lat: float = Field(..., ge=-90.0, le=90.0)
+
+    def contains(self, lat: float, lon: float) -> bool:
+        """Return True if a WGS84 point falls within the reference envelope."""
+        return (
+            self.min_lat <= lat <= self.max_lat
+            and self.min_lon <= lon <= self.max_lon
+        )
+
+
 class StudyAreaConfig(BaseModel):
     """Territorial scope and CRS conventions for data acquisition."""
 
@@ -35,6 +57,7 @@ class StudyAreaConfig(BaseModel):
     storage_crs: str = "EPSG:4326"
     boundary_file: Path | None = None
     allow_bbox_fallback: bool = False
+    reference_bounds_wgs84: ReferenceBoundsWGS84 | None = None
 
     @field_validator("departments")
     @classmethod
